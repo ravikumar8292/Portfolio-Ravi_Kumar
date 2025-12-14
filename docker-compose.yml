@@ -1,0 +1,19 @@
+
+services:
+  portfolio:
+    container_name: portfolio
+    build:
+      context: .              # 👈 PROJECT ROOT (very important)
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app                # enable hot reload
+      - /app/node_modules     # prevent overwrite
+      - /app/.next
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+    stdin_open: true
+    tty: true
